@@ -1,0 +1,90 @@
+SpotiFoo Next — Install & Setup Guide
+=====================================
+
+An album-first theme for foobar2000 v2, powered by foo_ui_webview2.
+
+
+Requirements
+------------
+Required:
+  - foobar2000 v2 — https://www.foobar2000.org/
+    64-bit recommended; 32-bit also works. foobar2000 v1.x is not supported.
+  - foo_ui_webview2 v2.4.0+
+    https://github.com/NereaFantasia/foo_ui_webview2/releases
+
+Optional components:
+  - Playback Statistics (foo_playcount)
+    https://www.foobar2000.org/components/view/foo_playcount
+    Populates the PLAYS column (%play_count%). Not required for star ratings,
+    which save directly to each audio file's RATING tag.
+  - OpenLyrics (foo_openlyrics)
+    https://www.foobar2000.org/components/view/foo_openlyrics
+    Adds extra lyrics sources alongside the built-in lookup. Configure
+    OpenLyrics to save to tags or .lrc/.txt sidecar files.
+
+
+First-time install
+------------------
+1. Install foobar2000 v2 and foo_ui_webview2 v2.4.0+.
+2. Open File -> Preferences -> Display -> Default User Interface, select
+   "Webview2 UI", and restart foobar2000.
+3. Drag spotifoo-next.zip onto the foo_ui_webview2 welcome screen, or click
+   "Choose .zip file..." (if foobar2000 runs as Administrator, Windows blocks
+   drag-and-drop; use the button instead).
+4. SpotiFoo Next loads immediately with no restart required.
+
+
+Update or manual install
+------------------------
+Dragging a newer .zip onto the welcome screen creates a separate copy.
+To update SpotiFoo Next in place and keep your settings:
+
+1. Extract spotifoo-next.zip into your profile's webview-ui folder so
+   index.html sits at one of these paths:
+
+     Standard install:
+       %APPDATA%\foobar2000-v2\webview-ui\spotifoo-next\index.html
+
+     Portable install:
+       <foobar2000-folder>\profile\webview-ui\spotifoo-next\index.html
+
+2. Press F5 (or open SpotiFoo menu -> Reload UI) to load the updated files.
+   If SpotiFoo Next is not yet active, select "spotifoo-next" under
+   File -> Preferences -> Display -> WebView2 UI and click Apply.
+
+
+Quick tips
+----------
+- Release badges: Album headers show medium (Vinyl, SACD, Blu-ray, DVD, WEB),
+  Hi-Res format (e.g. 24/96), label, catalog number, country, DR, ReplayGain
+  (RG), and original -> reissue year from MusicBrainz, Discogs, and ReplayGain
+  tags. Toggle in Settings (Ctrl+,).
+- Scaling and themes: By default, colors adapt live to the playing album
+  cover (settling on Neutral when stopped), with an optional setting to let
+  bright and dark covers switch Light/Dark mode. Click "Aa" (or press
+  Ctrl++ / Ctrl+- / Ctrl+0) for UI zoom (75%-400%), font scale (80%-200%),
+  and row density. Settings (Ctrl+,) also includes 27 color schemes,
+  Light/Dark/System mode, and 9 built-in font pairings.
+- Online covers and synced lyrics: Enabled by default when local art or
+  lyrics are missing (Cover Art Archive, iTunes, Wikidata; LRCLIB). Local
+  files always take priority. Click any synced lyric line to seek, or
+  right-click -> "Sync here" (Alt+Click) to align shifted timestamps per
+  track. Turn either online option off in Settings (Ctrl+,) for offline use.
+- Cover cache: Stores up to 12,000 covers / 96 MiB locally. Click "Build
+  cache" in Settings to pre-load local album covers across large libraries.
+- Controls: Click any column header for a non-destructive 3-state view sort
+  (save to playlist anytime from the "..." or column menu); right-click a
+  track or album header for native foobar2000 actions; middle-click a track
+  to queue it (Ctrl+Shift+Q); press F4 (or hold the order button) for the
+  playback-order picker; mouse Back and Forward step through playback
+  history; press F1 or ? for all shortcuts.
+
+
+Switch back anytime
+-------------------
+Return to Default User Interface or Columns UI at any time via Settings or
+File -> Preferences -> Display.
+
+
+Project & Releases:
+  https://github.com/digitalfrost84/spotifoo-next

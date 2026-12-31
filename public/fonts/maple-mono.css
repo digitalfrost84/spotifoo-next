@@ -1,0 +1,10 @@
+/* Self-hosted SIL OFL font: Maple Mono (font-src 'self'). */
+
+@font-face {
+  font-family: "Maple Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 95%;
+  src: url("maple-mono-400.woff2") format("woff2");
+}

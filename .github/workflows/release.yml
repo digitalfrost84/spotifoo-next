@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to (re)publish, e.g. v1.0.0'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run verification gate
+        run: bash scripts/check.sh
+
+      - name: Package WebView2 theme
+        env:
+          SPOTIFOO_RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          bash scripts/package-template.sh
+          (cd release && sha256sum spotifoo-next.zip > spotifoo-next.zip.sha256)
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            gh release upload "${RELEASE_TAG}" \
+              release/spotifoo-next.zip \
+              release/spotifoo-next.zip.sha256 \
+              --clobber
+          else
+            gh release create "${RELEASE_TAG}" \
+              release/spotifoo-next.zip \
+              release/spotifoo-next.zip.sha256 \
+              --title "SpotiFoo Next ${RELEASE_TAG}" \
+              --generate-notes
+          fi

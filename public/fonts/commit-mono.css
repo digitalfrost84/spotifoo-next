@@ -1,0 +1,10 @@
+/* Self-hosted SIL OFL font: Commit Mono (font-src 'self'). */
+
+@font-face {
+  font-family: "Commit Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 97.5%;
+  src: url("commit-mono-400.woff2") format("woff2");
+}

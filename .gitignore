@@ -1,0 +1,12 @@
+node_modules/
+dist/
+release/
+.vite/
+coverage/
+.e2e-screenshots/
+*.log
+*.tgz
+*.zip
+.DS_Store
+__pycache__/
+*.pyc

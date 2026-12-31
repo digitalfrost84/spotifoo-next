@@ -1,0 +1,10 @@
+/* Self-hosted SIL OFL font: OpenMono (font-src 'self'). */
+
+@font-face {
+  font-family: "OpenMono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 98%;
+  src: url("openmono-400.woff2") format("woff2");
+}
